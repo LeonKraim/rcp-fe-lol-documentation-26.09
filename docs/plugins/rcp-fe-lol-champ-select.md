@@ -162,6 +162,109 @@ Provides the complete champion select experience including champion grid, bannin
 |-------|------|-------------|
 | State animations | `video/card-select/` | Card select state animations |
 
+## Exported Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `createFullScreenModal` | `(options)` | Creates a full-screen modal |
+| `createRootComponent` | `(options)` | Creates root component |
+| `getAccountSetting` | `(path)` | Gets account setting |
+| `getEmberApplicationArguments` | `(...)` | Gets Ember application arguments |
+| `getGameKeyFromGameMode` | `(gameMode)` | Gets game key from game mode |
+| `getGameModeSubteamDisplayData` | `(gameMode)` | Gets game mode subteam display data |
+| `getOngoingSwapServiceCallPath` | `(...)` | Gets ongoing swap service call path |
+| `getSoundOptionsForGameMode` | `(gameMode)` | Gets sound options for game mode |
+| `getSwapServiceCallPath` | `(...)` | Gets swap service call path |
+| `initSubComponents` | `(...)` | Initializes sub-components |
+| `saveAccountSetting` | `(path, value)` | Saves account setting |
+| `swapTypeToTelemetrySwapType` | `(swapType)` | Converts swap type to telemetry type |
+| `useEmotesApi` | `(...)` | Uses emotes API |
+| `usePerksApi` | `(...)` | Uses perks API |
+| `simpleFilter` | `(...)` | Simple filter function |
+
+## Exported Components
+
+| Component | Description |
+|-----------|-------------|
+| `ChampionCardComponent` | Champion card component |
+| `ChampionCardSelectComponent` | Champion card select component |
+| `ViewChampionClass` | View champion class component |
+| `PositionFilter` | Position filter component |
+| `MapVideos` | Map videos component |
+| `PositionAssignmentPinVideos` | Position assignment pin videos |
+| `PositionAssignmentPreloadVideos` | Position assignment preload videos |
+| `RoleFilter` | Role filter component |
+
+## Additional Constants
+
+| Constant | Description |
+|----------|-------------|
+| `EMBER_APP_NAME` | Ember application name |
+| `ANIMATION_STATES` | Animation state constants |
+| `BRAVERY_CHAMP` | Bravery champion constant |
+| `CEREMONIES` | Ceremonies configuration |
+| `CHAMP_SELECT_PAW_SOURCE` | PAW source for champ select |
+| `CHAMPION_BENCH_SIZE` | Champion bench size |
+| `CHAMPION_BENCH_SWAP_COOLDOWN_MS` | Champion bench swap cooldown |
+| `CHAMPION_BENCH_SOUND_COOLDOWN_MS` | Champion bench sound cooldown |
+| `CHAMPION_SWAP_ONLY_QUEUE_IDS` | Champion swap-only queue IDs |
+| `CONFIG_PROVIDERS` | Configuration providers |
+| `DEFAULT_ABILITY_VIDEO_BASE_PATH` | Default ability video base path |
+| `DEFAULT_DISCONNECT_DELAY_MS` | Default disconnect delay |
+| `DEFAULT_DISCONNECT_SHOULD_EXIT_DELAY_MS` | Disconnect exit delay |
+| `DEFAULT_FINALIZATION_DURATION_ARAM_SUBSET_SECONDS` | ARAM finalization duration |
+| `DEFAULT_SUB_CHAMP_ID` | Default sub-champion ID |
+| `DEFAULT_TEAM_SLOT_IDS` | Default team slot IDs |
+| `DISCONNECT_ERROR_INDICATORS` | Disconnect error indicators |
+| `DRAFT_PICK_MODES` | Draft pick modes |
+| `DURATIONS` | Duration constants |
+| `FINALIZATION_PHASE_CEREMONIES` | Finalization phase ceremonies |
+| `GAME_MODES_USING_ROLE_FILTERS` | Game modes using role filters |
+| `GAME_MODES_WITH_BRAVERY_CHAMPION_ENABLED` | Game modes with bravery champion |
+| `GAME_MODES_WITH_COMPANIONS` | Game modes with companions |
+| `GAME_MODES_WITH_NO_BAN_DELAY_TIMERS` | Game modes with no ban delay |
+| `GAME_MODES_WITH_SUBTEAMS` | Game modes with subteams |
+| `GAME_STARTING_SYS_TIMEOUT` | Game starting system timeout |
+| `GAMEFLOW_PHASE_CHAMP_SELECT` | Gameflow phase constant |
+| `INVALID_SKIN_ID` | Invalid skin ID |
+| `INVALID_SPELL_ID` | Invalid spell ID |
+| `INVALID_SWAP_ID` | Invalid swap ID |
+| `MAX_POSSIBLE_SLOTS` | Max possible slots |
+| `MINUTE_SECOND_TIME_DISPLAY_THRESHOLD_MS` | Time display threshold |
+| `MY_TEAM_HIDDEN_NAME_KEYS` | Hidden name keys for my team |
+| `NAME_VISIBILITY_TYPE` | Name visibility type |
+| `NEXUS_BLITZ_QUEUE_IDS` | Nexus blitz queue IDs |
+| `NONE_CHAMP_ID` | None champion ID |
+| `PICK_ORDER_SWAP_ONLY_QUEUE_IDS` | Pick order swap-only queue IDs |
+| `POSITIONS` | Position constants |
+| `POSITION_ANY` through `POSITION_TOP` | Individual position constants |
+| `QUEST_SKIN_TAG` | Quest skin tag |
+| `QUEUE_TYPE_CLASH` | Queue type clash |
+| `RANDOM_CHAMP` | Random champion constant |
+| `ROLE_ASSASSIN` through `ROLE_TANK` | Role constants |
+| `ROLE_SWAP_ENABLED_QUEUES` | Role swap enabled queues |
+| `ROLES` | All roles |
+| `RUNES` | Runes |
+| `SCREENS` | Screen constants |
+| `SETTINGS_SWAP_TOGGLE_TOOLTIP` | Settings swap toggle tooltip |
+| `SFX_CHANNEL` | SFX channel name |
+| `SOUNDS_PATH` | Sounds path |
+| `STANDARD_MAX_TEAM_SIZE` | Standard max team size |
+| `SUMMONER_OBJECT_SIZE` | Summoner object size |
+| `SWAP_CREATED_STATES` | Swap created states |
+| `SWAP_ONGOING_SERVICE_CALL_PATHS` | Swap ongoing service call paths |
+| `SWAP_RESOLVED_STATES` | Swap resolved states |
+| `SWAP_SERVICE_CALL_METHODS` | Swap service call methods |
+| `SWAP_SERVICE_CALL_TIMEOUTS` | Swap service call timeouts |
+| `SWAP_SESSION_SERVICE_CALL_PATHS` | Swap session service call paths |
+| `SWAP_STATES` | Swap states |
+| `SWAP_TYPES` | Swap types |
+| `TIMER_PHASES` | Timer phase constants |
+| `VOTE_MAJORITY_THRESHOLD` | Vote majority threshold |
+| `GAME_CONTEXT_KEYS` | Game context keys |
+| `TIME_CONVERSIONS` | Time conversions |
+| `TIME_UNITS` | Time units |
+
 ## DataBinding Endpoints
 
 | Endpoint | Purpose |

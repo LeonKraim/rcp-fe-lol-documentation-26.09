@@ -74,6 +74,38 @@ class MatchHistoryApi {
 | `MatchSummaryApi` | Match summary display |
 | `MatchDetailsApi` | Detailed match view |
 
+## Exported Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `getMapNameViaMutatorDataList` | `(...)` | Gets map name via mutator data list |
+| `buildTeams` | `(...)` | Builds teams from match data |
+| `buildTeamsFromSubteams` | `(...)` | Builds teams from subteams |
+
+## Constants
+
+| Constant | Description |
+|----------|-------------|
+| `CHERRY_GAME_MODE` | Cherry game mode |
+| `CHERRY_NUM_TEAMS` | Cherry number of teams |
+| `CHERRY_SIZE_3_NUM_TEAMS` | Cherry size 3 number of teams |
+| `CHERRY_SIZE_3_QUEUES` | Cherry size 3 queues |
+| `CHERRY_SUBTEAM_DISPLAY_DATA` | Cherry subteam display data |
+| `CHERRY_SUBTEAM_SIZE` | Cherry subteam size |
+| `CHERRY_SUBTEAM_SIZE_3` | Cherry subteam size 3 |
+| `GAME_MODES_WITH_AUGMENTS` | Game modes with augments |
+| `GAME_MODES_WITH_SUBTEAMS` | Game modes with subteams |
+| `GAME_MODES_WITHOUT_CS` | Game modes without CS |
+| `GAME_MODES_WITHOUT_OBJECTIVES` | Game modes without objectives |
+| `KIWI_GAME_MODE` | Kiwi game mode |
+| `MATCH_HISTORY_PAGE_DATA_SOURCE` | Match history page data source |
+| `MODE_PLACEMENT_TRA_KEY` | Mode placement translation key |
+| `NUMBER_OF_AUGMENTS` | Number of augments |
+| `STRAWBERRY_GAME_MODE` | Strawberry game mode |
+| `GAME_CONTEXT_KEYS` | Game context keys |
+| `SetCoreName` | Core name |
+| `SFX` | Sound effects |
+
 ## Translation Service
 
 Creates translation service with overlays:

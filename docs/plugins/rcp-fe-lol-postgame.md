@@ -94,6 +94,19 @@ class ProgressionComponentQueue {
 }
 ```
 
+## Exported Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `createEmberApplication` | `(...)` | Creates the postgame Ember application |
+| `registerEmberApplication` | `(...)` | Registers the postgame Ember application |
+| `calculateEoGChallengeSlots` | `(...)` | Calculates end-of-game challenge slots |
+| `getFirstChallengeSlotScore` | `(...)` | Gets first challenge slot score |
+| `getKdaDecimal` | `(kills, deaths, assists)` | Gets KDA as decimal |
+| `getKdaFull` | `(kills, deaths, assists)` | Gets full KDA string |
+| `groupChallengesByProgression` | `(...)` | Groups challenges by progression |
+| `groupEternalsByMilestone` | `(...)` | Groups eternals by milestone |
+
 ## Constants
 
 | Constant | Value | Description |

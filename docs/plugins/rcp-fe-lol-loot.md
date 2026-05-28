@@ -221,6 +221,115 @@ const LootItemSortType = Object.freeze({
 | `srcset` | Srcset parsing |
 | `xtend` | Object extension |
 
+## Exported Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `createApplication` | `(options)` | Creates the loot Ember application |
+| `setEmberFactoryDefinition` | `(name, factory)` | Registers the Ember factory definition |
+| `createDropTableRewards` | `(...)` | Creates drop table reward data |
+| `generateRewardTableDisplay` | `(...)` | Generates reward table display data |
+| `getCurrencyName` | `(currencyId)` | Gets display name for a currency |
+| `processRollResults` | `(...)` | Processes roll/open results |
+| `showErrorModal` | `(message)` | Displays an error modal |
+| `formatPercentage` | `(value)` | Formats a percentage string |
+| `playSfx` | `(path)` | Plays a sound effect |
+| `playVo` | `(path, locale)` | Plays a voice-over |
+| `stopSfx` | `()` | Stops current sound effect |
+| `emitPurchaseTimeout` | `(...)` | Emits purchase timeout event |
+| `emitRollPurchaseError` | `(...)` | Emits roll purchase error |
+| `emitRollPurchaseSuccess` | `(...)` | Emits roll purchase success |
+| `emitTokenPurchaseError` | `(...)` | Emits token purchase error |
+| `emitTokenPurchaseSuccess` | `(...)` | Emits token purchase success |
+
+## Exported Enums
+
+| Enum | Values | Description |
+|------|--------|-------------|
+| `ErrorType` | — | Error type enum |
+| `BindingState` | — | Binding state enum |
+| `CrafterState` | — | Crafter state enum |
+| `CrafterRelation` | — | Crafter relationship enum |
+| `LootItemSortType` | `NAME`, `RARITY`, `QUANTITY`, `TYPE` | Loot item sort type |
+| `REWARD_TYPE` | — | Reward type constants |
+
+## Additional Constants
+
+| Constant | Description |
+|----------|-------------|
+| `DISENCHANT_RECIPE_TYPE` | Disenchant recipe type |
+| `UPGRADE_RECIPE_TYPE` | Upgrade recipe type |
+| `LOOT_TELEMETRY_TABLE` | Telemetry table name |
+| `GAME_CONTEXT_KEYS` | Game context keys |
+| `ANIMATED_REVEAL_LOOT_ITEMS` | Animated reveal loot items |
+| `ACTION_TYPES_DISABLED_WHILE_SLOTTED` | Actions disabled when slotted |
+| `ANCIENT_SPARK_CURRENCY_TYPE_KEY` | Ancient spark currency key |
+| `CAP_CURRENCY_IDS` | Cap currency IDs |
+| `CHAMPION_TOKEN_6` | Champion token 6 |
+| `CHAMPION_TOKEN_7` | Champion token 7 |
+| `CHAMPION_TOKEN_RECIPE_TYPES` | Champion token recipe types |
+| `CHASE_PITY_THRESHOLD` | Chase pity threshold |
+| `CHEST_GENERIC_ID` | Generic chest ID |
+| `CHEST_NAMES` | Chest name map |
+| `COLOR_TAG_PREFIX` | Color tag prefix |
+| `COMPANION_EGG_EMBLEM_PATHS` | Companion egg emblem paths |
+| `CONTEXT_MENU_POLL_INTERVAL` | Context menu poll interval (ms) |
+| `CRAFT_ANIMATION_MAX_WAIT_TIME` | Craft animation max wait time |
+| `CRAFT_TIMEOUT_DURATION` | Craft timeout duration |
+| `CRAFTER_OPEN_ASSETS` | Crafter open assets |
+| `CURRENCY_CHAMPION_ID` | Champion currency ID |
+| `CURRENCY_ID_TO_LOC_KEY` | Currency ID to localization key |
+| `CURRENCY_TYPE_TO_LOC_KEY` | Currency type to localization key |
+| `CURRENCY_TYPES` | Currency types list |
+| `DEFAULT_VO_CHANNEL` | Default voice-over channel |
+| `DEFAULT_VO_LOCALE` | Default voice-over locale |
+| `DISPLAY_CATEGORY_CHEST` | Display category chest |
+| `DROP_TABLE_APP_NAME` | Drop table app name |
+| `ETERNALS_TAGS` | Eternals tags |
+| `ETERNALS_TYPE` | Eternals type |
+| `EVENT_EXECUTE_MASS_DISENCHANT` | Mass disenchant event |
+| `EVENT_OPEN_MASS_DISENCHANT` | Open mass disenchant event |
+| `EVENT_ERROR_EXECUTE_MASS_DISENCHANT` | Error mass disenchant event |
+| `EVENT_LOOT_FILTER_CICK` | Loot filter click event |
+| `EVENT_LOOT_SEARCH_CLICK` | Loot search click event |
+| `EVENT_LOOT_SORT_CLICK` | Loot sort click event |
+| `EVENT_LOOT_TO_STORE_CLICK` | Loot to store click event |
+| `FLEXIBLE_CRAFTER_OUTPUT_IMAGES` | Flexible crafter output images |
+| `GAME_DATA_ASSET_PATHS` | Game data asset paths |
+| `GAME_DATA_CONTENT_IDS_PATH` | Game data content IDs path |
+| `IMAGES` | Images map |
+| `LOL_INVENTORY_PATHS` | LOL inventory paths |
+| `LOL_SETTINGS_PATHS` | LOL settings paths |
+| `MAX_REWARD_CARDS_PER_ROW` | Max reward cards per row |
+| `MYTHIC_ESSENCE_ASSET_DELIMITER` | Mythic essence asset delimiter |
+| `MYTHIC_ESSENCE_LARGE_REWARD_ASSET` | Mythic essence large reward asset |
+| `MYTHIC_ESSENCE_SMALL_REWARD_ASSET` | Mythic essence small reward asset |
+| `NO_CONTEXT_MENU_LOOT_ITEMS` | Loot items with no context menu |
+| `OWNABLE_INVENTORY_TYPES` | Ownable inventory types |
+| `PLATFORM_CONFIG_PATHS` | Platform config paths |
+| `REGION_LOCALE_PATH` | Region locale path |
+| `REWARD_CARD_REVEAL_DELAY_MS` | Reward card reveal delay |
+| `REWARDS_ROW_REVEAL_DELAY_MS` | Rewards row reveal delay |
+| `ROUTES` | Route definitions |
+| `RUM_ACTION_NAMES` | RUM action names |
+| `RUM_EVENT_NAMES` | RUM event names |
+| `RUM_VITAL_NAMES` | RUM vital names |
+| `SANCTUM_API_PATHS` | Sanctum API paths |
+| `SANCTUM_B_TIER_BONUS_ME_QUANTITY` | Sanctum B-tier bonus ME quantity |
+| `SANCTUM_B_TIER_BONUS_ME_REWARD_TYPES` | Sanctum B-tier bonus ME reward types |
+| `SANCTUM_DEFAULT_DAILY_PURCHASE_LIMIT` | Sanctum daily purchase limit |
+| `SANCTUM_DEFAULT_PRICE_PER_TOKEN` | Sanctum price per token |
+| `SFX` | Sound effects paths |
+| `SHOPPEFRONT_API_PATHS` | Shoppefront API paths |
+| `SKIN_PREVIEW_APP_NAME` | Skin preview app name |
+| `TELEMETRY_EVENT_NAMES` | Telemetry event names |
+| `TELEMETRY_EVENT_ORIGINS` | Telemetry event origins |
+| `TELEMETRY_EVENT_TYPES` | Telemetry event types |
+| `TELEMETRY_EVENTS` | Telemetry events map |
+| `TIER_PRIORITY` | Tier priority |
+| `UX_SETTINGS_PATH` | UX settings path |
+| `VIDEOS` | Video paths |
+
 ## DataBinding Endpoints
 
 | Endpoint | Purpose |

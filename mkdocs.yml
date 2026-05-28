@@ -1,7 +1,7 @@
 site_name: "Riot Games FE - League of Legends Client Documentation"
 site_description: "Deep dive documentation of the League of Legends client frontend codebase"
 site_url: ""
-repo_url: ""
+repo_url: "https://github.com/LeonKraim"
 edit_uri: ""
 
 theme:
@@ -67,7 +67,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com
+      link: https://github.com/LeonKraim
 
 nav:
   - Home: index.md
