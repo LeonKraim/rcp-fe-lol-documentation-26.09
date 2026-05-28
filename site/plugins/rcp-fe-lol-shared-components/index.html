@@ -1,0 +1,3067 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Deep dive documentation of the League of Legends client frontend codebase">
+      
+      
+      
+      
+        <link rel="prev" href="../rcp-fe-lol-navigation/">
+      
+      
+        <link rel="next" href="../rcp-fe-lol-l10n/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>rcp-fe-lol-shared-components - Riot Games FE - League of Legends Client Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rcp-fe-lol-shared-components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Riot Games FE - League of Legends Client Documentation" class="md-header__button md-logo" aria-label="Riot Games FE - League of Legends Client Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Riot Games FE - League of Legends Client Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              rcp-fe-lol-shared-components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Plugins
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../css/patterns/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CSS Patterns
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Riot Games FE - League of Legends Client Documentation" class="md-nav__button md-logo" aria-label="Riot Games FE - League of Legends Client Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Riot Games FE - League of Legends Client Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/plugin-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/provider-pattern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provider & DI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/databinding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBinding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/web-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plugins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-common-libs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-common-libs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-ember-libs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-ember-libs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-uikit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-uikit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-shared-components
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-shared-components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-export-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Export List
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Complete Export List">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-overlay-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer / Overlay Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screen-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-element-getters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UI Element Getters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handler-resolvers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handler Resolvers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-sub-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Sub-modules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API Sub-modules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getapi_accountverification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_AccountVerification()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getapi_sharedplayerbehaviorapps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_SharedPlayerBehaviorApps()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getapi_shareddiscordpopupcomponents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_SharedDiscordPopupComponents()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getapi_homeregistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_HomeRegistry()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getsharedembercomponents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getSharedEmberComponents()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#databinding-endpoints-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DataBinding Endpoints (46)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DataBinding Endpoints (46)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration &amp; Session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summoner-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summoner &amp; Player
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regalia-titles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regalia &amp; Titles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champion-mastery-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champion Mastery &amp; Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#game-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game &amp; Match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings &amp; Preferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discord-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discord Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-components-55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Components (55+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Components (55+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regalia-system-player-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regalia System (Player Identity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eternals-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eternals Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#social-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Social Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-content-slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer Content Slots
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notable-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-l10n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-l10n
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-typekit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-typekit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-lock-and-load/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-lock-and-load
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-champion-details/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-champion-details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-parties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-parties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-paw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-paw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-premade-voice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-premade-voice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-objectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-skins-picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-skins-picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-pft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-pft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-champion-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-champion-statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-tft-team-planner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-tft-team-planner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../css/patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSS Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-export-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Export List
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Complete Export List">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-overlay-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer / Overlay Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screen-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screen Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ui-element-getters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UI Element Getters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handler-resolvers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handler Resolvers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#utility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-sub-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Sub-modules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API Sub-modules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getapi_accountverification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_AccountVerification()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getapi_sharedplayerbehaviorapps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_SharedPlayerBehaviorApps()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getapi_shareddiscordpopupcomponents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_SharedDiscordPopupComponents()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getapi_homeregistry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getApi_HomeRegistry()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getsharedembercomponents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getSharedEmberComponents()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#databinding-endpoints-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DataBinding Endpoints (46)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DataBinding Endpoints (46)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuration-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration &amp; Session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summoner-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summoner &amp; Player
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regalia-titles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regalia &amp; Titles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champion-mastery-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champion Mastery &amp; Challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#game-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game &amp; Match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings &amp; Preferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discord-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discord Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-components-55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Components (55+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Components (55+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regalia-system-player-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regalia System (Player Identity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eternals-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eternals Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#social-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Social Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-content-slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer Content Slots
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notable-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Plugins
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rcp-fe-lol-shared-components">rcp-fe-lol-shared-components<a class="headerlink" href="#rcp-fe-lol-shared-components" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Foundation Plugin</p>
+<p>Provides <strong>55+ business components</strong> — Regalia, modals, notifications, layer management, and all shared UI infrastructure for the League client.</p>
+</div>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plugin</strong></td>
+<td><code>rcp-fe-lol-shared-components</code></td>
+</tr>
+<tr>
+<td><strong>JS Size</strong></td>
+<td>1,605 KB</td>
+</tr>
+<tr>
+<td><strong>CSS Size</strong></td>
+<td>561 KB</td>
+</tr>
+<tr>
+<td><strong>Dependencies</strong></td>
+<td>5 plugins</td>
+</tr>
+<tr>
+<td><strong>Role</strong></td>
+<td>Foundation</td>
+</tr>
+<tr>
+<td><strong>WAD Size</strong></td>
+<td>23.2 MB</td>
+</tr>
+</tbody>
+</table>
+<h2 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h2>
+<p>Shared components provides the business-level UI components used across multiple features: player identity (Regalia), modals, toasts, notifications, honor system, layer management, and more. It has the largest WAD file (23.2 MB) containing textures, Lottie animations, and game data.</p>
+<p>All exports are getter functions — you call them to obtain singleton instances of managers, settings objects, and handlers.</p>
+<h2 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rcp-fe-audio</code></td>
+<td>Sound effects</td>
+</tr>
+<tr>
+<td><code>rcp-fe-common-libs</code></td>
+<td>Core utilities</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-uikit</code></td>
+<td>Base UI components</td>
+</tr>
+<tr>
+<td><code>rcp-fe-ember-libs</code></td>
+<td>Ember.js framework</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-l10n</code></td>
+<td>Localization</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="complete-export-list">Complete Export List<a class="headerlink" href="#complete-export-list" title="Permanent link">&para;</a></h2>
+<p>All exports are <strong>getter functions</strong> that return singleton instances or resolved references.</p>
+<h3 id="layer-overlay-management">Layer / Overlay Management<a class="headerlink" href="#layer-overlay-management" title="Permanent link">&para;</a></h3>
+<p>These managers control the entire overlay/layering system for the client UI.</p>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getFlyoutManager()</code></td>
+<td><code>FlyoutManager</code></td>
+<td>Controls flyout panel lifecycle, positioning, and stacking. Flyouts anchor to trigger elements and auto-dismiss.</td>
+</tr>
+<tr>
+<td><code>getModalManager()</code></td>
+<td><code>ModalManager</code></td>
+<td>Controls modal dialog lifecycle. Supports stacked modals, backdrop遮罩, and escape-to-close.</td>
+</tr>
+<tr>
+<td><code>getTooltipManager()</code></td>
+<td><code>TooltipManager</code></td>
+<td>Controls tooltip lifecycle and positioning. Handles hover-delay, anchor tracking, and content rendering.</td>
+</tr>
+<tr>
+<td><code>getToastManager()</code></td>
+<td><code>ToastManager</code></td>
+<td>Controls toast notification queue. Manages auto-dismiss timers, stacking, and priority ordering.</td>
+</tr>
+<tr>
+<td><code>getLayerManager()</code></td>
+<td><code>LayerManager</code></td>
+<td>Central layer management for the in-client UI. Manages z-index stacking, layer registration, and focus trapping across all overlay types.</td>
+</tr>
+<tr>
+<td><code>getLayerWindowManager()</code></td>
+<td><code>LayerWindowManager</code></td>
+<td>Window-level layer management. Extends <code>LayerManager</code> to handle the top-level window container and cross-window layer coordination.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="screen-management">Screen Management<a class="headerlink" href="#screen-management" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getCurrentScreenRoot()</code></td>
+<td><code>ScreenRoot</code></td>
+<td>Returns the current screen root element — the top-level Ember view for the active screen.</td>
+</tr>
+<tr>
+<td><code>getActiveScreenRoot()</code></td>
+<td><code>ScreenRoot</code></td>
+<td>Returns the active (focused/visible) screen root element. May differ from current during transitions.</td>
+</tr>
+<tr>
+<td><code>getAllRenderStackNames()</code></td>
+<td><code>string[]</code></td>
+<td>Returns an array of all registered render stack names (e.g., <code>"champ-select"</code>, <code>"profile"</code>, <code>"lobby"</code>).</td>
+</tr>
+<tr>
+<td><code>getTopRenderStackName()</code></td>
+<td><code>string</code></td>
+<td>Returns the name of the topmost render stack currently displayed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getUXSettingsReadyPromise()</code></td>
+<td><code>Promise&lt;UXSettings&gt;</code></td>
+<td>Returns a promise that resolves when UX settings are loaded and ready. Use this for async initialization.</td>
+</tr>
+<tr>
+<td><code>getUXSettings()</code></td>
+<td><code>UXSettings</code></td>
+<td>Returns current UX settings synchronously. Contains <code>potatoMode</code> (low-spec mode), motion settings, and other user experience preferences.</td>
+</tr>
+<tr>
+<td><code>getCurrentMachineSpec()</code></td>
+<td><code>MachineSpec</code></td>
+<td>Returns the detected machine specification (low/medium/high) used for automatic quality adjustments.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-element-getters">UI Element Getters<a class="headerlink" href="#ui-element-getters" title="Permanent link">&para;</a></h3>
+<p>Factory functions that create player identity and status UI elements.</p>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getIconElement()</code></td>
+<td><code>(summonerId, options) → HTMLElement</code></td>
+<td>Avatar icon element creator. Renders the circular player icon with border, based on summoner ID and configuration options.</td>
+</tr>
+<tr>
+<td><code>getRingElement()</code></td>
+<td><code>(summonerId, options) → HTMLElement</code></td>
+<td>Level ring element creator. Renders the ring surrounding the avatar icon, colored by summoner level tier (orange/gold for high levels).</td>
+</tr>
+<tr>
+<td><code>getAvailabilityElement()</code></td>
+<td><code>(status) → HTMLElement</code></td>
+<td>Online status indicator element creator. Renders the colored dot (green/yellow/red/gray) indicating player availability.</td>
+</tr>
+<tr>
+<td><code>getHovercardOptions()</code></td>
+<td><code>HovercardOptions</code></td>
+<td>Returns default hovercard configuration options (positioning, delays, animation settings).</td>
+</tr>
+<tr>
+<td><code>getWindowRectPromise()</code></td>
+<td><code>Promise&lt;WindowRect&gt;</code></td>
+<td>Returns a promise that resolves with the current client window dimensions <code>{ x, y, width, height }</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="handler-resolvers">Handler Resolvers<a class="headerlink" href="#handler-resolvers" title="Permanent link">&para;</a></h3>
+<p>Functions that resolve to handlers for navigating to specific client sections.</p>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolveOpenSettingsHandler()</code></td>
+<td><code>Function</code></td>
+<td>Returns a handler function that opens the client settings panel.</td>
+</tr>
+<tr>
+<td><code>resolveCloseSettingsHandler()</code></td>
+<td><code>Function</code></td>
+<td>Returns a handler function that closes the client settings panel.</td>
+</tr>
+<tr>
+<td><code>resolveRunesHandler()</code></td>
+<td><code>Function</code></td>
+<td>Returns a handler function that opens the rune page editor.</td>
+</tr>
+<tr>
+<td><code>resolveFreeToPlayHandler()</code></td>
+<td><code>Function</code></td>
+<td>Returns a handler function that opens the free-to-play champion rotation view.</td>
+</tr>
+<tr>
+<td><code>getChampCollectionsHandler()</code></td>
+<td><code>Function</code></td>
+<td>Returns a handler function for navigating to champion collections (skins, champions owned).</td>
+</tr>
+<tr>
+<td><code>resolvePartiesHandler()</code></td>
+<td><code>Function</code></td>
+<td>Returns a handler function for navigating to the parties/lobby system.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="utility">Utility<a class="headerlink" href="#utility" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Export</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getTierNameToOrdinal()</code></td>
+<td><code>Function</code></td>
+<td>Returns a mapping function from rank tier names (<code>"bronze"</code>, <code>"silver"</code>, <code>"gold"</code>, etc.) to their numeric ordinal values. Used for sorting and comparing ranked tiers.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="api-sub-modules">API Sub-modules<a class="headerlink" href="#api-sub-modules" title="Permanent link">&para;</a></h2>
+<p>These are accessed via the plugin's internal module system and provide API wrappers for specific features.</p>
+<h3 id="getapi_accountverification"><code>getApi_AccountVerification()</code><a class="headerlink" href="#getapi_accountverification" title="Permanent link">&para;</a></h3>
+<p>Returns <code>AccountVerificationApi</code> — API client for account verification flows.</p>
+<h3 id="getapi_sharedplayerbehaviorapps"><code>getApi_SharedPlayerBehaviorApps()</code><a class="headerlink" href="#getapi_sharedplayerbehaviorapps" title="Permanent link">&para;</a></h3>
+<p>Returns <code>SharedPlayerBehaviorApps</code> — API client for shared player behavior applications (honor, report, feedback systems).</p>
+<h3 id="getapi_shareddiscordpopupcomponents"><code>getApi_SharedDiscordPopupComponents()</code><a class="headerlink" href="#getapi_shareddiscordpopupcomponents" title="Permanent link">&para;</a></h3>
+<p>Returns an object containing Discord integration components:</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nx">DiscordBetaComponent</span><span class="p">,</span><span class="w">          </span><span class="c1">// Discord beta opt-in UI</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nx">DiscordButtonComponent</span><span class="p">,</span><span class="w">        </span><span class="c1">// Discord linking button</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nx">DiscordLinkingPopupComponent</span><span class="p">,</span><span class="w">  </span><span class="c1">// Full Discord linking popup flow</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nx">DiscordPopupComponent</span><span class="w">          </span><span class="c1">// Discord notification popup</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="getapi_homeregistry"><code>getApi_HomeRegistry()</code><a class="headerlink" href="#getapi_homeregistry" title="Permanent link">&para;</a></h3>
+<p>Returns <code>HomeRegistry</code> — Registry for home screen customizations. Provides handler resolvers:</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nx">resolveOpenSettingsHandler</span><span class="p">,</span><span class="w">   </span><span class="c1">// Same as top-level export</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nx">resolveCloseSettingsHandler</span><span class="w">   </span><span class="c1">// Same as top-level export</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="getsharedembercomponents"><code>getSharedEmberComponents()</code><a class="headerlink" href="#getsharedembercomponents" title="Permanent link">&para;</a></h3>
+<p>Returns shared Ember components used across the client:</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nx">PlayerNameComponent</span><span class="p">,</span><span class="w">    </span><span class="c1">// Player name display component</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nx">PlayerNameInputApi</span><span class="w">      </span><span class="c1">// Player name input/edit API</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="databinding-endpoints-46">DataBinding Endpoints (46)<a class="headerlink" href="#databinding-endpoints-46" title="Permanent link">&para;</a></h2>
+<p>These are the endpoints this plugin reads from or subscribes to for live data binding.</p>
+<h3 id="configuration-session">Configuration &amp; Session<a class="headerlink" href="#configuration-session" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/configuration</code></td>
+<td>Client configuration data</td>
+</tr>
+<tr>
+<td><code>/v1/session</code></td>
+<td>Current client session state</td>
+</tr>
+<tr>
+<td><code>/v1/authorization/access-token</code></td>
+<td>Current access token</td>
+</tr>
+<tr>
+<td><code>/system/v1/builds</code></td>
+<td>Client build version info</td>
+</tr>
+<tr>
+<td><code>/riotclient/system-info/v1/basic-info</code></td>
+<td>System information (OS, GPU, etc.)</td>
+</tr>
+<tr>
+<td><code>/riotclient/region-locale</code></td>
+<td>Region and locale settings</td>
+</tr>
+<tr>
+<td><code>/region-locale</code></td>
+<td>Region/locale (alternate path)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="summoner-player">Summoner &amp; Player<a class="headerlink" href="#summoner-player" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/current-summoner</code></td>
+<td>Current summoner profile data</td>
+</tr>
+<tr>
+<td><code>/v1/summary-player-data/local-player</code></td>
+<td>Aggregated local player summary</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regalia-titles">Regalia &amp; Titles<a class="headerlink" href="#regalia-titles" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v2/current-summoner/regalia</code></td>
+<td>Current summoner's regalia (crest, banner, ranked badge)</td>
+</tr>
+<tr>
+<td><code>/v2/titles/all</code></td>
+<td>All available titles</td>
+</tr>
+<tr>
+<td><code>/v2/titles/local-player</code></td>
+<td>Local player's unlocked titles</td>
+</tr>
+<tr>
+<td><code>/v3/inventory/REGALIA_BANNER</code></td>
+<td>Regalia banner inventory</td>
+</tr>
+</tbody>
+</table>
+<h3 id="champion-mastery-challenges">Champion Mastery &amp; Challenges<a class="headerlink" href="#champion-mastery-challenges" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/local-player/champion-mastery-sets-and-rewards</code></td>
+<td>Champion mastery sets and available rewards</td>
+</tr>
+<tr>
+<td><code>/v1/challenges/category-data</code></td>
+<td>Challenge category definitions</td>
+</tr>
+<tr>
+<td><code>/v1/challenges/local-player</code></td>
+<td>Local player's challenge progress</td>
+</tr>
+</tbody>
+</table>
+<h3 id="game-match">Game &amp; Match<a class="headerlink" href="#game-match" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/participants</code></td>
+<td>Current game participants</td>
+</tr>
+</tbody>
+</table>
+<h3 id="login">Login<a class="headerlink" href="#login" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-login/v1/session</code></td>
+<td>Login session data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="settings-preferences">Settings &amp; Preferences<a class="headerlink" href="#settings-preferences" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-settings/v1/local/lol-replays</code></td>
+<td>Replay settings</td>
+</tr>
+<tr>
+<td><code>/lol-settings/v1/local/lol-user-experience</code></td>
+<td>UX settings (potato mode, motion)</td>
+</tr>
+<tr>
+<td><code>/lol-tastes/v1/skins-model</code></td>
+<td>Skins taste/preference data</td>
+</tr>
+<tr>
+<td><code>/lol-platform-config/v1/namespaces/*</code></td>
+<td>Platform configuration (wildcard namespace)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="discord-integration">Discord Integration<a class="headerlink" href="#discord-integration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-client-config/v3/client-config/lol.client_settings.discordIntegrationBeta.enabled</code></td>
+<td>Discord integration beta flag</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="web-components-55">Web Components (55+)<a class="headerlink" href="#web-components-55" title="Permanent link">&para;</a></h2>
+<p>All web components are registered by this plugin and available for use in the client UI.</p>
+<h3 id="regalia-system-player-identity">Regalia System (Player Identity)<a class="headerlink" href="#regalia-system-player-identity" title="Permanent link">&para;</a></h3>
+<p>The Regalia system renders all player identity visual elements — crests, banners, badges, and hovercards.</p>
+<h4 id="crest-components">Crest Components<a class="headerlink" href="#crest-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-crest-element&gt;</code></td>
+<td>Player crest/shield (v1) — displays ranked badge and faction emblem</td>
+</tr>
+<tr>
+<td><code>&lt;lol-regalia-crest-v2-element&gt;</code></td>
+<td>Crest v2 — updated design with animated elements</td>
+</tr>
+</tbody>
+</table>
+<h4 id="crystal-component">Crystal Component<a class="headerlink" href="#crystal-component" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-crystal-element&gt;</code></td>
+<td>Crystal element — decorative crystal graphic used in ranked displays</td>
+</tr>
+</tbody>
+</table>
+<h4 id="banner-components">Banner Components<a class="headerlink" href="#banner-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-banner-element&gt;</code></td>
+<td>Player banner (v1) — horizontal banner displaying summoner name and title</td>
+</tr>
+<tr>
+<td><code>&lt;lol-regalia-banner-v2-element&gt;</code></td>
+<td>Banner v2 — updated design with additional styling options</td>
+</tr>
+</tbody>
+</table>
+<h4 id="hovercard-components">Hovercard Components<a class="headerlink" href="#hovercard-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-hovercard-element&gt;</code></td>
+<td>Hover card (v1) — popup card shown when hovering a player identity element</td>
+</tr>
+<tr>
+<td><code>&lt;lol-regalia-hovercard-v2-element&gt;</code></td>
+<td>Hovercard v2 — updated design with richer content and animations</td>
+</tr>
+</tbody>
+</table>
+<h4 id="parties-components">Parties Components<a class="headerlink" href="#parties-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-parties-element&gt;</code></td>
+<td>Parties display (v1) — regalia shown in party/lobby context</td>
+</tr>
+<tr>
+<td><code>&lt;lol-regalia-parties-v2-element&gt;</code></td>
+<td>Parties v2 — updated party regalia with animated elements</td>
+</tr>
+</tbody>
+</table>
+<h4 id="profile-components">Profile Components<a class="headerlink" href="#profile-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-profile-element&gt;</code></td>
+<td>Profile display (v1) — full regalia composition for the profile page</td>
+</tr>
+<tr>
+<td><code>&lt;lol-regalia-profile-v2-element&gt;</code></td>
+<td>Profile v2 — updated profile regalia with animated components</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ranked-banner-components">Ranked Banner Components<a class="headerlink" href="#ranked-banner-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-ranked-banner-element&gt;</code></td>
+<td>Ranked banner (v1) — banner displaying ranked tier, division, and LP</td>
+</tr>
+<tr>
+<td><code>&lt;lol-regalia-ranked-banner-v2-element&gt;</code></td>
+<td>Ranked banner v2 — updated design with animated ranked elements</td>
+</tr>
+</tbody>
+</table>
+<h4 id="emblem-component">Emblem Component<a class="headerlink" href="#emblem-component" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-emblem-element&gt;</code></td>
+<td>Emblem display — renders achievement or rank emblems</td>
+</tr>
+</tbody>
+</table>
+<h4 id="identity-customizer">Identity Customizer<a class="headerlink" href="#identity-customizer" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-identity-customizer-element&gt;</code></td>
+<td>Identity customization UI — allows players to select and customize their regalia</td>
+</tr>
+</tbody>
+</table>
+<h4 id="post-game">Post-Game<a class="headerlink" href="#post-game" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-regalia-postgame-toast-element&gt;</code></td>
+<td>Post-game toast — displays regalia summary after game completion</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eternals-components">Eternals Components<a class="headerlink" href="#eternals-components" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-eternals-mastery-vignette&gt;</code></td>
+<td>Mastery vignette — displays champion mastery progress and milestones</td>
+</tr>
+<tr>
+<td><code>&lt;lol-eternals-rekindled-vignette&gt;</code></td>
+<td>Rekindled vignette — displays rekindled eternal tracking and milestones</td>
+</tr>
+</tbody>
+</table>
+<h3 id="social-components">Social Components<a class="headerlink" href="#social-components" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lol-social-avatar-availability&gt;</code></td>
+<td>Avatar online status indicator — colored dot showing player availability</td>
+</tr>
+<tr>
+<td><code>&lt;lol-social-avatar-icon&gt;</code></td>
+<td>Avatar icon — circular player icon with level border</td>
+</tr>
+<tr>
+<td><code>&lt;lol-parties-comm-halo&gt;</code></td>
+<td>Communication halo — visual indicator for voice/party communication state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layer-content-slots">Layer Content Slots<a class="headerlink" href="#layer-content-slots" title="Permanent link">&para;</a></h3>
+<p>These are content slot components used by the layer management system to render content into different overlay layers.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lc-flyout-content&gt;</code></td>
+<td>Flyout content slot — renders content in the flyout overlay layer</td>
+</tr>
+<tr>
+<td><code>&lt;lc-modal-content&gt;</code></td>
+<td>Modal content slot — renders content in the modal overlay layer</td>
+</tr>
+<tr>
+<td><code>&lt;lc-tooltip-content&gt;</code></td>
+<td>Tooltip content slot — renders content in the tooltip overlay layer</td>
+</tr>
+<tr>
+<td><code>&lt;lc-toast-content&gt;</code></td>
+<td>Toast content slot — renders content in the toast overlay layer</td>
+</tr>
+<tr>
+<td><code>&lt;lc-layer-content&gt;</code></td>
+<td>Generic layer content slot — renders content in the base layer</td>
+</tr>
+<tr>
+<td><code>&lt;lc-layer-window-content&gt;</code></td>
+<td>Window layer content slot — renders content in the top-level window layer</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="internal-modules">Internal Modules<a class="headerlink" href="#internal-modules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Regalia Rendering Engine</strong></td>
+<td>Full regalia rendering (crest, banner, crystal, hovercard) with texture atlas support</td>
+</tr>
+<tr>
+<td><strong>Social Avatar System</strong></td>
+<td>Avatar icon + availability status with online/offline/busy indicators</td>
+</tr>
+<tr>
+<td><strong>Modal/Toast/Layer Manager</strong></td>
+<td>Complete UI overlay management with z-index stacking and focus trapping</td>
+</tr>
+<tr>
+<td><strong>Flyout System</strong></td>
+<td>Flyout positioning, lifecycle management, and auto-dismiss</td>
+</tr>
+<tr>
+<td><strong>Tooltip System</strong></td>
+<td>Tooltip content rendering with hover-delay and anchor tracking</td>
+</tr>
+<tr>
+<td><strong>Eternals Display</strong></td>
+<td>Mastery and rekindled vignette rendering and progress tracking</td>
+</tr>
+<tr>
+<td><strong>Parties System</strong></td>
+<td>Party UI components for lobby and matchmaking contexts</td>
+</tr>
+<tr>
+<td><strong>Report Modal</strong></td>
+<td>Player reporting workflow with category selection and submission</td>
+</tr>
+<tr>
+<td><strong>Verbal Abuse Remedy</strong></td>
+<td>Post-report remedy flow for verbal abuse reports</td>
+</tr>
+<tr>
+<td><strong>Honor v3 Explainer</strong></td>
+<td>Honor system onboarding and explainer UI</td>
+</tr>
+<tr>
+<td><strong>Discord Integration</strong></td>
+<td>Discord linking UI flow and notification popups</td>
+</tr>
+<tr>
+<td><strong>Alias Change</strong></td>
+<td>Summoner alias change modal with validation</td>
+</tr>
+<tr>
+<td><strong>Settings Handlers</strong></td>
+<td>Navigation handlers for settings, runes, free-to-play</td>
+</tr>
+<tr>
+<td><strong>Champion Collections</strong></td>
+<td>Champion data collection and skin browsing handler</td>
+</tr>
+<tr>
+<td><strong>DataBinding Subscriptions</strong></td>
+<td>Reactive data binding to 46 endpoints with automatic re-rendering</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="notable-patterns">Notable Patterns<a class="headerlink" href="#notable-patterns" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Dual Regalia Support</p>
+<p>Both v1 and v2 regalia rendering systems are bundled, supporting both old and new player identity displays. The v2 system includes animated elements and improved visual fidelity.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huge Asset Bundle</p>
+<p>The 23.2 MB WAD file contains regalia textures, Lottie animations, and game data — much larger than the JS bundle itself.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Getter Function Pattern</p>
+<p>All public API exports are getter functions (<code>getXxx()</code>) rather than direct references. This ensures lazy initialization and singleton access — the manager is only instantiated on first call.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">DataBinding Subscriptions</p>
+<p>The 46 DataBinding endpoints provide reactive data. Components subscribe to these endpoints and automatically re-render when the underlying data changes (e.g., when the player's regalia is updated after a ranked game).</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Layer System Architecture</p>
+<p>The layer system (<code>LayerManager</code> + <code>LayerWindowManager</code>) provides a unified z-index management system. All overlays (flyouts, modals, tooltips, toasts) register with the layer manager, which handles stacking order, focus trapping, and backdrop遮罩 for modals.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

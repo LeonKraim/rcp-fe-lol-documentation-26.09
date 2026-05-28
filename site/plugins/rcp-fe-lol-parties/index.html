@@ -1,0 +1,3842 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Deep dive documentation of the League of Legends client frontend codebase">
+      
+      
+      
+      
+        <link rel="prev" href="../rcp-fe-lol-social/">
+      
+      
+        <link rel="next" href="../rcp-fe-lol-paw/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>rcp-fe-lol-parties - Riot Games FE - League of Legends Client Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rcp-fe-lol-parties" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Riot Games FE - League of Legends Client Documentation" class="md-header__button md-logo" aria-label="Riot Games FE - League of Legends Client Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Riot Games FE - League of Legends Client Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              rcp-fe-lol-parties
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Plugins
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../css/patterns/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CSS Patterns
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Riot Games FE - League of Legends Client Documentation" class="md-nav__button md-logo" aria-label="Riot Games FE - League of Legends Client Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Riot Games FE - League of Legends Client Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/plugin-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/provider-pattern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provider & DI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/databinding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBinding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/web-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plugins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-common-libs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-common-libs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-ember-libs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-ember-libs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-uikit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-uikit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-shared-components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-shared-components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-l10n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-l10n
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-audio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-typekit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-typekit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-lock-and-load/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-lock-and-load
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-champion-details/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-champion-details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-parties
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-parties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-exports-public-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Exports / Public API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Exports / Public API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partyapi-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartyApi Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lobbiesobserver-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LobbiesObserver Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameflowobserver-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameflowObserver Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queueeligibilityservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QueueEligibilityService
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partyendedalert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartyEndedAlert
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#databinding-endpoints-296" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DataBinding Endpoints (296+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DataBinding Endpoints (296+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lobby-party-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lobby &amp; Party (Core)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matchmaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matchmaking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gameflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champion-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champion Select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tft-cosmetics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TFT Cosmetics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queues-eligibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queues &amp; Eligibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#player-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Player &amp; Inventory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Game
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cosmetics-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cosmetics Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#game-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#major-internal-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Major Internal Modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Code Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-and-manage-lobby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create and Manage Lobby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-lobby-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Lobby Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matchmaking_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matchmaking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champion-select_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champion Select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-eligibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queue Eligibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tft-cosmetics_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TFT Cosmetics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observer-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observer Pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-paw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-paw
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-premade-voice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-premade-voice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-objectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-skins-picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-skins-picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-pft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-pft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-champion-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-champion-statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rcp-fe-lol-tft-team-planner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rcp-fe-lol-tft-team-planner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../css/patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSS Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-exports-public-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Exports / Public API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Exports / Public API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partyapi-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartyApi Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lobbiesobserver-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LobbiesObserver Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameflowobserver-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameflowObserver Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queueeligibilityservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QueueEligibilityService
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#partyendedalert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartyEndedAlert
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#databinding-endpoints-296" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DataBinding Endpoints (296+)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DataBinding Endpoints (296+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lobby-party-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lobby &amp; Party (Core)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matchmaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matchmaking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gameflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champion-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champion Select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tft-cosmetics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TFT Cosmetics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queues-eligibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queues &amp; Eligibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#player-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Player &amp; Inventory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Game
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cosmetics-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cosmetics Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#game-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#major-internal-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Major Internal Modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Code Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-and-manage-lobby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create and Manage Lobby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-lobby-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Lobby Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matchmaking_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matchmaking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champion-select_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champion Select
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-eligibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queue Eligibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tft-cosmetics_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TFT Cosmetics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observer-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observer Pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Plugins
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rcp-fe-lol-parties">rcp-fe-lol-parties<a class="headerlink" href="#rcp-fe-lol-parties" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Feature Plugin</p>
+<p><strong>Party/lobby system</strong> — matchmaking, team composition, and TFT cosmetics.</p>
+</div>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plugin</strong></td>
+<td><code>rcp-fe-lol-parties</code></td>
+</tr>
+<tr>
+<td><strong>JS Size</strong></td>
+<td>1,623 KB</td>
+</tr>
+<tr>
+<td><strong>CSS Size</strong></td>
+<td>491 KB</td>
+</tr>
+<tr>
+<td><strong>Dependencies</strong></td>
+<td>10 plugins</td>
+</tr>
+<tr>
+<td><strong>Role</strong></td>
+<td>Feature</td>
+</tr>
+<tr>
+<td><strong>WAD Size</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h2>
+<p>The second largest feature plugin. Manages the party/lobby system including matchmaking, champion select, game mode selection, and TFT-specific cosmetics.</p>
+<h2 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rcp-fe-audio</code></td>
+<td>Sound effects</td>
+</tr>
+<tr>
+<td><code>rcp-fe-common-libs</code></td>
+<td>Core utilities</td>
+</tr>
+<tr>
+<td><code>rcp-fe-ember-libs</code></td>
+<td>Ember.js framework</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-champion-statistics</code></td>
+<td>Champion play rates</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-l10n</code></td>
+<td>Localization</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-navigation</code></td>
+<td>Client navigation</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-objectives</code></td>
+<td>Missions/objectives</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-paw</code></td>
+<td>In-client purchases</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-shared-components</code></td>
+<td>Shared UI components</td>
+</tr>
+<tr>
+<td><code>rcp-fe-lol-uikit</code></td>
+<td>UI component library</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-exports-public-api">Key Exports / Public API<a class="headerlink" href="#key-exports-public-api" title="Permanent link">&para;</a></h2>
+<h3 id="partyapi-class">PartyApi Class<a class="headerlink" href="#partyapi-class" title="Permanent link">&para;</a></h3>
+<p>The main export of the parties plugin. Provides methods for party management, lobby creation, and player invitations.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constructor</code></td>
+<td><code>() → PartyApi</code></td>
+<td>Create new PartyApi instance</td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td><code>() → Promise&lt;void&gt;</code></td>
+<td>Show parties screen</td>
+</tr>
+<tr>
+<td><code>showParty</code></td>
+<td><code>(force?: boolean) → Promise&lt;void&gt;</code></td>
+<td>Show party view, optionally forcing display</td>
+</tr>
+<tr>
+<td><code>showGameSelect</code></td>
+<td><code>() → Promise&lt;void&gt;</code></td>
+<td>Show game mode selection</td>
+</tr>
+<tr>
+<td><code>showGameSelectPreselected</code></td>
+<td><code>(queueId: number) → void</code></td>
+<td>Show game select with preselected queue</td>
+</tr>
+<tr>
+<td><code>showTrainingPracticeTool</code></td>
+<td><code>() → Promise&lt;void&gt;</code></td>
+<td>Show practice tool selection</td>
+</tr>
+<tr>
+<td><code>getAvailableQueueIds</code></td>
+<td><code>(category: string, gameType: string) → QueueId[]</code></td>
+<td>Get available queues for category</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td><code>() → void</code></td>
+<td>Hide parties screen</td>
+</tr>
+<tr>
+<td><code>canInvitePlayer</code></td>
+<td><code>(summonerId: number) → boolean</code></td>
+<td>Check if player can be invited by summoner ID</td>
+</tr>
+<tr>
+<td><code>canInvitePlayerByPuuid</code></td>
+<td><code>(puuid: string) → boolean</code></td>
+<td>Check if player can be invited by PUUID</td>
+</tr>
+<tr>
+<td><code>invitePlayer</code></td>
+<td><code>(summonerId: number, invitationMethod: string) → Promise</code></td>
+<td>Invite player to party</td>
+</tr>
+<tr>
+<td><code>invitePlayerDiscord</code></td>
+<td><code>() → Promise</code></td>
+<td>Invite via Discord integration</td>
+</tr>
+<tr>
+<td><code>invitePlayerRiot</code></td>
+<td><code>() → Promise</code></td>
+<td>Invite via Riot client</td>
+</tr>
+<tr>
+<td><code>subscribeCanInvite</code></td>
+<td><code>(callback: Function) → Function</code></td>
+<td>Subscribe to invite eligibility changes, returns unsubscribe function</td>
+</tr>
+<tr>
+<td><code>unsubscribeCanInvite</code></td>
+<td><code>(callback: Function) → void</code></td>
+<td>Unsubscribe from invite eligibility changes</td>
+</tr>
+<tr>
+<td><code>acceptGameInvite</code></td>
+<td><code>(invitation: GameInvite) → Promise</code></td>
+<td>Accept a game invitation</td>
+</tr>
+<tr>
+<td><code>createLobby</code></td>
+<td><code>(queueId: number) → Promise</code></td>
+<td>Create a lobby for specified queue</td>
+</tr>
+<tr>
+<td><code>leaveLobby</code></td>
+<td><code>() → Promise</code></td>
+<td>Leave current lobby</td>
+</tr>
+<tr>
+<td><code>suppressNavigateHomeForNextPartyDestroy</code></td>
+<td><code>() → void</code></td>
+<td>Suppress home navigation on next party destroy</td>
+</tr>
+<tr>
+<td><code>clearSuppressNavigateHome</code></td>
+<td><code>() → void</code></td>
+<td>Clear navigation suppression</td>
+</tr>
+<tr>
+<td><code>navigateHomeIfPartyEndedInLobby</code></td>
+<td><code>() → Promise&lt;void&gt;</code></td>
+<td>Navigate home if party ended while in lobby</td>
+</tr>
+<tr>
+<td><code>loadQueueEligibilitiesIfDirty</code></td>
+<td><code>() → Promise&lt;void&gt;</code></td>
+<td>Load queue eligibilities if stale</td>
+</tr>
+</tbody>
+</table>
+<h4 id="partyapi-usage">PartyApi Usage<a class="headerlink" href="#partyapi-usage" title="Permanent link">&para;</a></h4>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PartyApi</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;rcp-fe-lol-parties&#39;</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">partyApi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PartyApi</span><span class="p">();</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">// Show the parties screen</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">show</span><span class="p">();</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">// Create a Ranked Solo lobby (queue 420)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">createLobby</span><span class="p">(</span><span class="mf">420</span><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1">// Invite a player</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">invitePlayer</span><span class="p">(</span><span class="nx">summonerId</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;riot&#39;</span><span class="p">);</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1">// Subscribe to invite eligibility</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="kd">const</span><span class="w"> </span><span class="nx">unsubscribe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">subscribeCanInvite</span><span class="p">((</span><span class="nx">canInvite</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Can invite players:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">canInvite</span><span class="p">);</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">});</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1">// Later: unsubscribe</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nx">unsubscribe</span><span class="p">();</span>
+</span></code></pre></div>
+<h3 id="lobbiesobserver-class">LobbiesObserver Class<a class="headerlink" href="#lobbiesobserver-class" title="Permanent link">&para;</a></h3>
+<p>Observes lobby lifecycle events and provides lobby management.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constructor</code></td>
+<td><code>(callbacks: LobbiesObserverCallbacks) → LobbiesObserver</code></td>
+<td>Create observer with lifecycle callbacks</td>
+</tr>
+<tr>
+<td><code>createLobby</code></td>
+<td><code>(queueId: number) → Promise</code></td>
+<td>Create a new lobby</td>
+</tr>
+<tr>
+<td><code>leaveLobby</code></td>
+<td><code>() → Promise</code></td>
+<td>Leave current lobby</td>
+</tr>
+<tr>
+<td><code>lastLobbyQueueId</code></td>
+<td><code>() → Promise&lt;number \| null&gt;</code></td>
+<td>Get queue ID of last lobby</td>
+</tr>
+</tbody>
+</table>
+<h4 id="lobbiesobservercallbacks">LobbiesObserverCallbacks<a class="headerlink" href="#lobbiesobservercallbacks" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Callback</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>currentPlayer</code></td>
+<td><code>(player: Player) → void</code></td>
+<td>Called when current player data changes</td>
+</tr>
+<tr>
+<td><code>partyCreated</code></td>
+<td><code>(party: Party) → void</code></td>
+<td>Called when party is created</td>
+</tr>
+<tr>
+<td><code>partyDestroyed</code></td>
+<td><code>(party: Party) → void</code></td>
+<td>Called when party is destroyed</td>
+</tr>
+<tr>
+<td><code>partyKicked</code></td>
+<td><code>(party: Party) → void</code></td>
+<td>Called when player is kicked from party</td>
+</tr>
+<tr>
+<td><code>partyTimeout</code></td>
+<td><code>(party: Party) → void</code></td>
+<td>Called when party times out</td>
+</tr>
+<tr>
+<td><code>partyGameStartError</code></td>
+<td><code>(error: Error) → void</code></td>
+<td>Called on game start error</td>
+</tr>
+<tr>
+<td><code>partyServiceShutdown</code></td>
+<td><code>() → void</code></td>
+<td>Called when party service shuts down</td>
+</tr>
+<tr>
+<td><code>partyServiceUnavailable</code></td>
+<td><code>() → void</code></td>
+<td>Called when party service is unavailable</td>
+</tr>
+</tbody>
+</table>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">observer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">LobbiesObserver</span><span class="p">({</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nx">currentPlayer</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">player</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Current player:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">player</span><span class="p">),</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nx">partyCreated</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party created:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">party</span><span class="p">),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nx">partyDestroyed</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party destroyed:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">party</span><span class="p">),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nx">partyKicked</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Kicked from party&#39;</span><span class="p">),</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nx">partyTimeout</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party timed out&#39;</span><span class="p">),</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nx">partyGameStartError</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Game start error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">),</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nx">partyServiceShutdown</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party service shutdown&#39;</span><span class="p">),</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nx">partyServiceUnavailable</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party service unavailable&#39;</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">});</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1">// Create lobby</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">await</span><span class="w"> </span><span class="nx">observer</span><span class="p">.</span><span class="nx">createLobby</span><span class="p">(</span><span class="mf">420</span><span class="p">);</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="c1">// Get last lobby queue ID</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="kd">const</span><span class="w"> </span><span class="nx">lastQueueId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">observer</span><span class="p">.</span><span class="nx">lastLobbyQueueId</span><span class="p">();</span>
+</span></code></pre></div>
+<h3 id="gameflowobserver-class">GameflowObserver Class<a class="headerlink" href="#gameflowobserver-class" title="Permanent link">&para;</a></h3>
+<p>Observes gameflow phase changes.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constructor</code></td>
+<td><code>(phaseChangedCallback: Function) → GameflowObserver</code></td>
+<td>Create observer with phase change callback</td>
+</tr>
+</tbody>
+</table>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">gameflowObserver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GameflowObserver</span><span class="p">((</span><span class="nx">newPhase</span><span class="p">,</span><span class="w"> </span><span class="nx">oldPhase</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Phase changed: </span><span class="si">${</span><span class="nx">oldPhase</span><span class="si">}</span><span class="sb"> → </span><span class="si">${</span><span class="nx">newPhase</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">});</span>
+</span></code></pre></div>
+<h3 id="queueeligibilityservice">QueueEligibilityService<a class="headerlink" href="#queueeligibilityservice" title="Permanent link">&para;</a></h3>
+<p>Ember Object that manages queue eligibility data and restrictions.</p>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>queues</code></td>
+<td><code>Queue[]</code></td>
+<td>Available queues</td>
+</tr>
+<tr>
+<td><code>eligibilities</code></td>
+<td><code>Eligibility[]</code></td>
+<td>Queue eligibilities</td>
+</tr>
+<tr>
+<td><code>validForSummonerIds</code></td>
+<td><code>number[]</code></td>
+<td>Summoner IDs with valid eligibility</td>
+</tr>
+<tr>
+<td><code>validForPuuids</code></td>
+<td><code>string[]</code></td>
+<td>PUUIDs with valid eligibility</td>
+</tr>
+<tr>
+<td><code>restrictions</code></td>
+<td><code>Restriction[]</code></td>
+<td>All restrictions</td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td><code>Warning[]</code></td>
+<td>All warnings</td>
+</tr>
+<tr>
+<td><code>lobbyRestrictionsDoNotExist</code></td>
+<td><code>boolean</code></td>
+<td>True if no lobby restrictions</td>
+</tr>
+<tr>
+<td><code>lobbyRestrictionsExist</code></td>
+<td><code>boolean</code></td>
+<td>True if lobby restrictions exist</td>
+</tr>
+<tr>
+<td><code>memberSummonerIds</code></td>
+<td><code>number[]</code></td>
+<td>Member summoner IDs</td>
+</tr>
+<tr>
+<td><code>memberPuuids</code></td>
+<td><code>string[]</code></td>
+<td>Member PUUIDs</td>
+</tr>
+<tr>
+<td><code>playerRestrictions</code></td>
+<td><code>Restriction[]</code></td>
+<td>Player-level restrictions</td>
+</tr>
+<tr>
+<td><code>teamRestrictions</code></td>
+<td><code>Restriction[]</code></td>
+<td>Team-level restrictions</td>
+</tr>
+</tbody>
+</table>
+<h4 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hasMinorRestriction</code></td>
+<td><code>(restrictions: Restriction[]) → boolean</code></td>
+<td>Check if restrictions contain minor restrictions</td>
+</tr>
+<tr>
+<td><code>isTeamRestriction</code></td>
+<td><code>(restriction: Restriction) → boolean</code></td>
+<td>Check if restriction is team-level</td>
+</tr>
+<tr>
+<td><code>isPlayerAndTeamRestriction</code></td>
+<td><code>(restriction: Restriction) → boolean</code></td>
+<td>Check if restriction is both player and team level</td>
+</tr>
+<tr>
+<td><code>groupMissingTokenRestrictions</code></td>
+<td><code>(restrictions: Restriction[]) → GroupedRestrictions</code></td>
+<td>Group restrictions by missing tokens</td>
+</tr>
+<tr>
+<td><code>fetchEligibilities</code></td>
+<td><code>() → Promise</code></td>
+<td>Fetch fresh eligibility data</td>
+</tr>
+</tbody>
+</table>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">eligibilityService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">QueueEligibilityService</span><span class="p">.</span><span class="nx">create</span><span class="p">();</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1">// Fetch eligibilities</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">await</span><span class="w"> </span><span class="nx">eligibilityService</span><span class="p">.</span><span class="nx">fetchEligibilities</span><span class="p">();</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1">// Check restrictions</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">eligibilityService</span><span class="p">.</span><span class="nx">lobbyRestrictionsExist</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Lobby restrictions:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">eligibilityService</span><span class="p">.</span><span class="nx">restrictions</span><span class="p">);</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">}</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1">// Group missing token restrictions</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="kd">const</span><span class="w"> </span><span class="nx">grouped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">eligibilityService</span><span class="p">.</span><span class="nx">groupMissingTokenRestrictions</span><span class="p">(</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="nx">eligibilityService</span><span class="p">.</span><span class="nx">restrictions</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="partyendedalert">PartyEndedAlert<a class="headerlink" href="#partyendedalert" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alertPartyEnded</code></td>
+<td><code>(bodyKey: string, okKey?: string) → void</code></td>
+<td>Show party ended alert dialog</td>
+</tr>
+</tbody>
+</table>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">alertPartyEnded</span><span class="p">(</span><span class="s1">&#39;party-ended-body&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;party-ended-ok&#39;</span><span class="p">);</span>
+</span></code></pre></div>
+<h2 id="constants">Constants<a class="headerlink" href="#constants" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TUTORIAL_QUEUE_IDS</code></td>
+<td><code>number[]</code></td>
+<td>Queue IDs for tutorial modes</td>
+</tr>
+<tr>
+<td><code>DEFAULT_QUEUE_ID</code></td>
+<td><code>number</code></td>
+<td>Default queue ID (420 - Ranked Solo)</td>
+</tr>
+<tr>
+<td><code>DEFAULT_TFT_QUEUE_ID</code></td>
+<td><code>number</code></td>
+<td>Default TFT queue ID</td>
+</tr>
+<tr>
+<td><code>TUTORIAL_TYPE_MAPS</code></td>
+<td><code>Map</code></td>
+<td>Maps tutorial types to their configurations</td>
+</tr>
+<tr>
+<td><code>TRAINING_TYPES</code></td>
+<td><code>TrainingType[]</code></td>
+<td>Available training types</td>
+</tr>
+<tr>
+<td><code>PRACTICE_TOOL_SELECT_TIMEOUTS</code></td>
+<td><code>Timeouts</code></td>
+<td>Practice tool selection timeout values</td>
+</tr>
+<tr>
+<td><code>NPE_FIRST_TOUCH_QUEUE_SELECT_ID</code></td>
+<td><code>number</code></td>
+<td>New player experience first queue selection ID</td>
+</tr>
+<tr>
+<td><code>CATEGORY_NAMES</code></td>
+<td><code>CategoryNames</code></td>
+<td>Queue category display names</td>
+</tr>
+<tr>
+<td><code>DISMISS_TUTORIAL_WITH_ANY_BUTTON</code></td>
+<td><code>boolean</code></td>
+<td>Whether any button dismisses tutorial</td>
+</tr>
+<tr>
+<td><code>ONE_PAGE_TUTORIAL_GAME_MODES</code></td>
+<td><code>string[]</code></td>
+<td>Game modes with one-page tutorial</td>
+</tr>
+<tr>
+<td><code>ONE_PAGE_TUTORIAL_LONG_CARD_LAYOUT_GAME_MODES</code></td>
+<td><code>string[]</code></td>
+<td>Game modes with long card tutorial layout</td>
+</tr>
+<tr>
+<td><code>LANDSCAPE_IMAGE_LAYOUT_GAME_MODES</code></td>
+<td><code>string[]</code></td>
+<td>Game modes with landscape image layout</td>
+</tr>
+<tr>
+<td><code>TENCENT_MINOR_RESTRICTIONS</code></td>
+<td><code>Restriction[]</code></td>
+<td>Tencent-specific minor restrictions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="databinding-endpoints-296">DataBinding Endpoints (296+)<a class="headerlink" href="#databinding-endpoints-296" title="Permanent link">&para;</a></h2>
+<h3 id="lobby-party-core">Lobby &amp; Party (Core)<a class="headerlink" href="#lobby-party-core" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-lobby/v2/lobby</code></td>
+<td><code>GET/POST/DELETE</code></td>
+<td>Lobby management</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members</code></td>
+<td><code>GET</code></td>
+<td>Lobby members</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members/*/title</code></td>
+<td><code>PUT</code></td>
+<td>Set member title</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members/*/position</code></td>
+<td><code>PUT</code></td>
+<td>Set member position</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members/*/champion</code></td>
+<td><code>PUT</code></td>
+<td>Set member champion preference</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members/*/ready</code></td>
+<td><code>PUT</code></td>
+<td>Set member ready status</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members/*/kick</code></td>
+<td><code>POST</code></td>
+<td>Kick member</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/members/*/ban</code></td>
+<td><code>POST</code></td>
+<td>Ban member</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/invitations</code></td>
+<td><code>GET</code></td>
+<td>Lobby invitations</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/invitations</code></td>
+<td><code>POST</code></td>
+<td>Send invitation</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/invitations/*/accept</code></td>
+<td><code>POST</code></td>
+<td>Accept invitation</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/invitations/*/decline</code></td>
+<td><code>POST</code></td>
+<td>Decline invitation</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/custom</code></td>
+<td><code>GET</code></td>
+<td>Custom lobby settings</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/custom/bots</code></td>
+<td><code>GET</code></td>
+<td>Custom game bots</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/timer</code></td>
+<td><code>GET</code></td>
+<td>Lobby timer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matchmaking">Matchmaking<a class="headerlink" href="#matchmaking" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-matchmaking/v1/search</code></td>
+<td><code>GET/POST/DELETE</code></td>
+<td>Matchmaking search</td>
+</tr>
+<tr>
+<td><code>/lol-matchmaking/v1/search/state</code></td>
+<td><code>GET</code></td>
+<td>Search state</td>
+</tr>
+<tr>
+<td><code>/lol-matchmaking/v1/search/estimated-time</code></td>
+<td><code>GET</code></td>
+<td>Estimated wait time</td>
+</tr>
+<tr>
+<td><code>/lol-matchmaking/v1/search/errors</code></td>
+<td><code>GET</code></td>
+<td>Search errors</td>
+</tr>
+<tr>
+<td><code>/lol-matchmaking/v1/ready-check</code></td>
+<td><code>GET</code></td>
+<td>Ready check status</td>
+</tr>
+<tr>
+<td><code>/lol-matchmaking/v1/ready-check/accept</code></td>
+<td><code>POST</code></td>
+<td>Accept ready check</td>
+</tr>
+<tr>
+<td><code>/lol-matchmaking/v1/ready-check/decline</code></td>
+<td><code>POST</code></td>
+<td>Decline ready check</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gameflow">Gameflow<a class="headerlink" href="#gameflow" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-gameflow/v1/session</code></td>
+<td><code>GET</code></td>
+<td>Game flow session</td>
+</tr>
+<tr>
+<td><code>/lol-gameflow/v1/gameflow-phase</code></td>
+<td><code>GET</code></td>
+<td>Current phase</td>
+</tr>
+<tr>
+<td><code>/lol-gameflow/v1/lobby</code></td>
+<td><code>GET</code></td>
+<td>Gameflow lobby</td>
+</tr>
+<tr>
+<td><code>/lol-gameflow/v1/matchflow</code></td>
+<td><code>GET</code></td>
+<td>Match flow</td>
+</tr>
+<tr>
+<td><code>/lol-gameflow/v1/extra-ip</code></td>
+<td><code>GET</code></td>
+<td>Extra IP info</td>
+</tr>
+<tr>
+<td><code>/lol-gameflow/v1/spectate</code></td>
+<td><code>POST</code></td>
+<td>Spectate game</td>
+</tr>
+<tr>
+<td><code>/lol-gameflow/v1/tickets</code></td>
+<td><code>GET</code></td>
+<td>Game tickets</td>
+</tr>
+</tbody>
+</table>
+<h3 id="champion-select">Champion Select<a class="headerlink" href="#champion-select" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-champ-select/v1/session</code></td>
+<td><code>GET</code></td>
+<td>Champ select session</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/current-champion</code></td>
+<td><code>GET</code></td>
+<td>Current champion</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/pickable-skin-ids</code></td>
+<td><code>GET</code></td>
+<td>Pickable skins</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/bannable-champion-ids</code></td>
+<td><code>GET</code></td>
+<td>Bannable champions</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/pickable-champion-ids</code></td>
+<td><code>GET</code></td>
+<td>Pickable champions</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/ongoing-trade</code></td>
+<td><code>GET</code></td>
+<td>Ongoing trade</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/bench</code></td>
+<td><code>GET</code></td>
+<td>ARAM bench</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/timers</code></td>
+<td><code>GET</code></td>
+<td>Select timers</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/my-selection</code></td>
+<td><code>GET</code></td>
+<td>My selection</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/session/my-pick</code></td>
+<td><code>POST</code></td>
+<td>Pick champion</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/session/my-ban</code></td>
+<td><code>POST</code></td>
+<td>Ban champion</td>
+</tr>
+<tr>
+<td><code>/lol-champ-select/v1/session/bench/swap</code></td>
+<td><code>POST</code></td>
+<td>Bench swap (ARAM)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tft-cosmetics">TFT Cosmetics<a class="headerlink" href="#tft-cosmetics" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-cosmetics/v1/favorites/tft/companions</code></td>
+<td><code>GET</code></td>
+<td>Favorite TFT companions</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/favorites/tft/map-skins</code></td>
+<td><code>GET</code></td>
+<td>Favorite TFT map skins</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/favorites/tft/pet</code></td>
+<td><code>GET</code></td>
+<td>Favorite TFT pet</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/inventories/tft/companions</code></td>
+<td><code>GET</code></td>
+<td>TFT companion inventory</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/inventories/tft/map-skins</code></td>
+<td><code>GET</code></td>
+<td>TFT map skin inventory</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/inventories/tft/pet</code></td>
+<td><code>GET</code></td>
+<td>TFT pet inventory</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/inventories/tft/emotes</code></td>
+<td><code>GET</code></td>
+<td>TFT emote inventory</td>
+</tr>
+<tr>
+<td><code>/lol-cosmetics/v1/favorites/tft/emotes</code></td>
+<td><code>GET</code></td>
+<td>Favorite TFT emotes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="queues-eligibility">Queues &amp; Eligibility<a class="headerlink" href="#queues-eligibility" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-challenges/v1/available-queue-ids</code></td>
+<td><code>GET</code></td>
+<td>Available queue IDs</td>
+</tr>
+<tr>
+<td><code>/lol-lobby/v2/lobby/queue-eligibility</code></td>
+<td><code>GET</code></td>
+<td>Queue eligibility</td>
+</tr>
+<tr>
+<td><code>/lol-game-queues/v1/custom</code></td>
+<td><code>GET</code></td>
+<td>Custom game queues</td>
+</tr>
+<tr>
+<td><code>/lol-game-queues/v1/queues</code></td>
+<td><code>GET</code></td>
+<td>All game queues</td>
+</tr>
+</tbody>
+</table>
+<h3 id="player-inventory">Player &amp; Inventory<a class="headerlink" href="#player-inventory" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-champion-mastery/v1/local-player/champion-mastery</code></td>
+<td><code>GET</code></td>
+<td>Champion mastery</td>
+</tr>
+<tr>
+<td><code>/lol-champion-mastery/v1/local-player/champion-mastery/scores</code></td>
+<td><code>GET</code></td>
+<td>Mastery scores</td>
+</tr>
+<tr>
+<td><code>/lol-champions/v1/inventories</code></td>
+<td><code>GET</code></td>
+<td>Champion inventories</td>
+</tr>
+<tr>
+<td><code>/lol-summoner/v1/current-summoner</code></td>
+<td><code>GET</code></td>
+<td>Current summoner</td>
+</tr>
+<tr>
+<td><code>/lol-perks/v1/currentpage</code></td>
+<td><code>GET</code></td>
+<td>Current rune page</td>
+</tr>
+<tr>
+<td><code>/lol-perks/v1/pages</code></td>
+<td><code>GET</code></td>
+<td>All rune pages</td>
+</tr>
+<tr>
+<td><code>/lol-summoner-spells/v1/selected-spells</code></td>
+<td><code>GET</code></td>
+<td>Selected summoner spells</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-client-config/v3/client-config/lol</code></td>
+<td><code>GET</code></td>
+<td>Client config</td>
+</tr>
+<tr>
+<td><code>/lol-client-config/v3/client-config/operational</code></td>
+<td><code>GET</code></td>
+<td>Operational config</td>
+</tr>
+<tr>
+<td><code>/lol-chat/v1/is-discord-integration-enabled</code></td>
+<td><code>GET</code></td>
+<td>Discord integration</td>
+</tr>
+<tr>
+<td><code>/lol-cap-missions</code></td>
+<td><code>GET</code></td>
+<td>CAP missions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pre-game">Pre-Game<a class="headerlink" href="#pre-game" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lol-pre-end-of-game/v1/currentGame</code></td>
+<td><code>GET</code></td>
+<td>Pre-end-of-game data</td>
+</tr>
+<tr>
+<td><code>/lol-end-of-game/v1/tick</code></td>
+<td><code>POST</code></td>
+<td>End of game tick</td>
+</tr>
+<tr>
+<td><code>/lol-end-of-game/v1/state</code></td>
+<td><code>GET</code></td>
+<td>End of game state</td>
+</tr>
+<tr>
+<td><code>/lol-end-of-game/v1/report</code></td>
+<td><code>POST</code></td>
+<td>Report player</td>
+</tr>
+<tr>
+<td><code>/lol-end-of-game/v1/reward-notify</code></td>
+<td><code>GET</code></td>
+<td>Reward notification</td>
+</tr>
+</tbody>
+</table>
+<h2 id="web-components">Web Components<a class="headerlink" href="#web-components" title="Permanent link">&para;</a></h2>
+<h3 id="cosmetics-components">Cosmetics Components<a class="headerlink" href="#cosmetics-components" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lol-parties-cosmetics-renderer</code></td>
+<td>Cosmetics display renderer</td>
+</tr>
+<tr>
+<td><code>lol-parties-cosmetics-panel</code></td>
+<td>Cosmetics selection panel</td>
+</tr>
+<tr>
+<td><code>lol-parties-cosmetics-picker</code></td>
+<td>Cosmetics picker dialog</td>
+</tr>
+<tr>
+<td><code>lol-parties-loadouts-purchase-dialog-content</code></td>
+<td>Purchase dialog content</td>
+</tr>
+</tbody>
+</table>
+<h3 id="game-components">Game Components<a class="headerlink" href="#game-components" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lol-parties-game-info-panel</code></td>
+<td>Game information panel</td>
+</tr>
+<tr>
+<td><code>lol-parties-game-invite</code></td>
+<td>Individual game invite card</td>
+</tr>
+<tr>
+<td><code>lol-parties-game-invites</code></td>
+<td>Game invites container</td>
+</tr>
+<tr>
+<td><code>lol-parties-game-search</code></td>
+<td>Matchmaking search UI</td>
+</tr>
+<tr>
+<td><code>lol-parties-game-select</code></td>
+<td>Game mode selection UI</td>
+</tr>
+<tr>
+<td><code>lol-parties-status-card</code></td>
+<td>Party status card</td>
+</tr>
+<tr>
+<td><code>lol-parties-series-button</code></td>
+<td>Series button (ranked)</td>
+</tr>
+<tr>
+<td><code>lol-parties-reward-celebration</code></td>
+<td>Reward celebration animation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="template-components">Template Components<a class="headerlink" href="#template-components" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lol-parties-cosmetics-item</code></td>
+<td>Individual cosmetics item</td>
+</tr>
+<tr>
+<td><code>lol-parties-cosmetics-grid</code></td>
+<td>Cosmetics grid layout</td>
+</tr>
+<tr>
+<td><code>lol-parties-cosmetics-category</code></td>
+<td>Cosmetics category</td>
+</tr>
+<tr>
+<td><code>lol-parties-member-card</code></td>
+<td>Party member card</td>
+</tr>
+<tr>
+<td><code>lol-parties-lobby-card</code></td>
+<td>Lobby card display</td>
+</tr>
+<tr>
+<td><code>lol-parties-invite-modal</code></td>
+<td>Invite modal dialog</td>
+</tr>
+<tr>
+<td><code>lol-parties-game-mode-card</code></td>
+<td>Game mode card</td>
+</tr>
+<tr>
+<td><code>lol-parties-queue-card</code></td>
+<td>Queue card display</td>
+</tr>
+<tr>
+<td><code>lol-parties-restriction-tooltip</code></td>
+<td>Restriction tooltip</td>
+</tr>
+<tr>
+<td><code>lol-parties-tutorial-overlay</code></td>
+<td>Tutorial overlay</td>
+</tr>
+</tbody>
+</table>
+<h2 id="major-internal-modules">Major Internal Modules<a class="headerlink" href="#major-internal-modules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Party Manager</td>
+<td>Core party/lobby management and state</td>
+</tr>
+<tr>
+<td>Cosmetics Manager</td>
+<td>TFT cosmetics management and display</td>
+</tr>
+<tr>
+<td>Game Select</td>
+<td>Game mode selection UI and queue filtering</td>
+</tr>
+<tr>
+<td>Matchmaking</td>
+<td>Matchmaking search management and status</td>
+</tr>
+<tr>
+<td>Champ Select</td>
+<td>Champion select integration and interactions</td>
+</tr>
+<tr>
+<td>Discord Integration</td>
+<td>Discord voice chat integration</td>
+</tr>
+<tr>
+<td>Purchase Dialog</td>
+<td>In-party cosmetics purchase flow</td>
+</tr>
+<tr>
+<td>Reward Celebration</td>
+<td>Post-game reward animations</td>
+</tr>
+<tr>
+<td>Queue Eligibility</td>
+<td>Queue eligibility checking and restrictions</td>
+</tr>
+<tr>
+<td>Tutorial Manager</td>
+<td>New player tutorial flow</td>
+</tr>
+<tr>
+<td>Lobby Observer</td>
+<td>Lobby lifecycle event observation</td>
+</tr>
+<tr>
+<td>Gameflow Observer</td>
+<td>Game phase change observation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="game-modes">Game Modes<a class="headerlink" href="#game-modes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Queue ID</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranked Solo/Duo</td>
+<td>420</td>
+<td>5v5 ranked solo/duo</td>
+</tr>
+<tr>
+<td>Ranked Flex</td>
+<td>440</td>
+<td>Flexible ranked</td>
+</tr>
+<tr>
+<td>Normal Draft</td>
+<td>400</td>
+<td>Normal with draft pick</td>
+</tr>
+<tr>
+<td>Normal Blind</td>
+<td>430</td>
+<td>Normal with blind pick</td>
+</tr>
+<tr>
+<td>ARAM</td>
+<td>450</td>
+<td>All Random All Mid</td>
+</tr>
+<tr>
+<td>TFT Normal</td>
+<td>1090</td>
+<td>Teamfight Tactics normal</td>
+</tr>
+<tr>
+<td>TFT Ranked</td>
+<td>1100</td>
+<td>Teamfight Tactics ranked</td>
+</tr>
+<tr>
+<td>TFT Hyper Roll</td>
+<td>1130</td>
+<td>TFT Hyper Roll</td>
+</tr>
+<tr>
+<td>TFT Double Up</td>
+<td>1210</td>
+<td>TFT Double Up</td>
+</tr>
+<tr>
+<td>Clash</td>
+<td>Various</td>
+<td>Tournament mode</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td>Various</td>
+<td>Custom games</td>
+</tr>
+<tr>
+<td>Practice Tool</td>
+<td>1650</td>
+<td>Practice tool</td>
+</tr>
+<tr>
+<td>Tutorial</td>
+<td>Various</td>
+<td>Tutorial modes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animationend</code></td>
+<td>CSS animation complete</td>
+</tr>
+<tr>
+<td><code>click</code></td>
+<td>Click interaction</td>
+</tr>
+<tr>
+<td><code>closeinvitemodal</code></td>
+<td>Invite modal closed</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>Copy action</td>
+</tr>
+<tr>
+<td><code>disableacceptbutton</code></td>
+<td>Accept button disabled</td>
+</tr>
+<tr>
+<td><code>enableacceptbutton</code></td>
+<td>Accept button enabled</td>
+</tr>
+<tr>
+<td><code>keydown</code></td>
+<td>Key press</td>
+</tr>
+<tr>
+<td><code>keyup</code></td>
+<td>Key release</td>
+</tr>
+<tr>
+<td><code>mousedown</code></td>
+<td>Mouse button down</td>
+</tr>
+<tr>
+<td><code>mouseup</code></td>
+<td>Mouse button up</td>
+</tr>
+<tr>
+<td><code>mouseenter</code></td>
+<td>Mouse enter element</td>
+</tr>
+<tr>
+<td><code>mouseleave</code></td>
+<td>Mouse leave element</td>
+</tr>
+<tr>
+<td><code>partycreated</code></td>
+<td>Party created event</td>
+</tr>
+<tr>
+<td><code>partydestroyed</code></td>
+<td>Party destroyed event</td>
+</tr>
+<tr>
+<td><code>lobbyjoined</code></td>
+<td>Lobby joined event</td>
+</tr>
+<tr>
+<td><code>lobbyleft</code></td>
+<td>Lobby left event</td>
+</tr>
+<tr>
+<td><code>matchmakingstarted</code></td>
+<td>Matchmaking started</td>
+</tr>
+<tr>
+<td><code>matchmakingcancelled</code></td>
+<td>Matchmaking cancelled</td>
+</tr>
+<tr>
+<td><code>readycheckstarted</code></td>
+<td>Ready check started</td>
+</tr>
+<tr>
+<td><code>readycheckpassed</code></td>
+<td>Ready check passed</td>
+</tr>
+<tr>
+<td><code>readycheckfailed</code></td>
+<td>Ready check failed</td>
+</tr>
+<tr>
+<td><code>gameinviteaccepted</code></td>
+<td>Game invite accepted</td>
+</tr>
+<tr>
+<td><code>gameinvitedeclined</code></td>
+<td>Game invite declined</td>
+</tr>
+<tr>
+<td><code>cosmeticschanged</code></td>
+<td>Cosmetics selection changed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-examples">Code Examples<a class="headerlink" href="#code-examples" title="Permanent link">&para;</a></h2>
+<h3 id="create-and-manage-lobby">Create and Manage Lobby<a class="headerlink" href="#create-and-manage-lobby" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PartyApi</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;rcp-fe-lol-parties&#39;</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">partyApi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PartyApi</span><span class="p">();</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">// Create a Ranked Solo lobby</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">createLobby</span><span class="p">(</span><span class="mf">420</span><span class="p">);</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c1">// Show the parties screen</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">show</span><span class="p">();</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c1">// Invite a player by summoner ID</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">invitePlayer</span><span class="p">(</span><span class="mf">12345678</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;riot&#39;</span><span class="p">);</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="c1">// Leave the lobby</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="k">await</span><span class="w"> </span><span class="nx">partyApi</span><span class="p">.</span><span class="nx">leaveLobby</span><span class="p">();</span>
+</span></code></pre></div>
+<h3 id="access-lobby-data">Access Lobby Data<a class="headerlink" href="#access-lobby-data" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// Get lobby info</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">lobby</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/lol-lobby/v2/lobby&quot;</span><span class="p">);</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1">// Get lobby members</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kd">const</span><span class="w"> </span><span class="nx">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/lol-lobby/v2/lobby/members&quot;</span><span class="p">);</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1">// Get lobby invitations</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="kd">const</span><span class="w"> </span><span class="nx">invitations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/lol-lobby/v2/lobby/invitations&quot;</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="matchmaking_1">Matchmaking<a class="headerlink" href="#matchmaking_1" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// Start matchmaking</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">&quot;/lol-matchmaking/v1/search&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nx">queueId</span><span class="o">:</span><span class="w"> </span><span class="mf">420</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">});</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">// Check search status</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="kd">const</span><span class="w"> </span><span class="nx">search</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/lol-matchmaking/v1/search&quot;</span><span class="p">);</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="c1">// Accept ready check</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">&quot;/lol-matchmaking/v1/ready-check/accept&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{});</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="c1">// Cancel matchmaking</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="s2">&quot;/lol-matchmaking/v1/search&quot;</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="champion-select_1">Champion Select<a class="headerlink" href="#champion-select_1" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">// Get champ select session</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/lol-champ-select/v1/session&quot;</span><span class="p">);</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1">// Pick a champion</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">&quot;/lol-champ-select/v1/session/my-pick&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="nx">championId</span><span class="o">:</span><span class="w"> </span><span class="mf">103</span><span class="w"> </span><span class="c1">// Ahri</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">});</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1">// Ban a champion</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">&quot;/lol-champ-select/v1/session/my-ban&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="nx">championId</span><span class="o">:</span><span class="w"> </span><span class="mf">55</span><span class="w"> </span><span class="c1">// Katarina</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="p">});</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="c1">// ARAM bench swap</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">&quot;/lol-champ-select/v1/session/bench/swap&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="nx">championId</span><span class="o">:</span><span class="w"> </span><span class="mf">103</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="p">});</span>
+</span></code></pre></div>
+<h3 id="queue-eligibility">Queue Eligibility<a class="headerlink" href="#queue-eligibility" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// Check if a queue is eligible</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">eligibility</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="s2">&quot;/lol-lobby/v2/lobby/queue-eligibility&quot;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">);</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c1">// Get available queues</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="kd">const</span><span class="w"> </span><span class="nx">queues</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/lol-game-queues/v1/queues&quot;</span><span class="p">);</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1">// Filter queues by category</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="kd">const</span><span class="w"> </span><span class="nx">rankedQueues</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">queues</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">q</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">q</span><span class="p">.</span><span class="nx">category</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;ranked&#39;</span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="tft-cosmetics_1">TFT Cosmetics<a class="headerlink" href="#tft-cosmetics_1" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// Get TFT companion inventory</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">companions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="s2">&quot;/lol-cosmetics/v1/inventories/tft/companions&quot;</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">);</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="c1">// Get favorite map skins</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="kd">const</span><span class="w"> </span><span class="nx">favoriteSkins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="s2">&quot;/lol-cosmetics/v1/favorites/tft/map-skins&quot;</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="p">);</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="c1">// Set favorite companion</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="k">await</span><span class="w"> </span><span class="nx">partiesPlugin</span><span class="p">.</span><span class="nx">db</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">    </span><span class="s2">&quot;/lol-cosmetics/v1/favorites/tft/companions&quot;</span><span class="p">,</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">companionId</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;companion_123&quot;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="observer-pattern">Observer Pattern<a class="headerlink" href="#observer-pattern" title="Permanent link">&para;</a></h3>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">LobbiesObserver</span><span class="p">,</span><span class="w"> </span><span class="nx">GameflowObserver</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;rcp-fe-lol-parties&#39;</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1">// Observe lobby lifecycle</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="kd">const</span><span class="w"> </span><span class="nx">lobbiesObserver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">LobbiesObserver</span><span class="p">({</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nx">currentPlayer</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">player</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Player loaded:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">player</span><span class="p">.</span><span class="nx">displayName</span><span class="p">);</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="nx">partyCreated</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party created with&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">party</span><span class="p">.</span><span class="nx">members</span><span class="p">.</span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;members&#39;</span><span class="p">);</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nx">partyDestroyed</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party destroyed&#39;</span><span class="p">);</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="nx">partyKicked</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;You were kicked from the party&#39;</span><span class="p">);</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="w">    </span><span class="nx">partyTimeout</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">party</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party timed out&#39;</span><span class="p">);</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="w">    </span><span class="nx">partyGameStartError</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Failed to start game:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="w">    </span><span class="nx">partyServiceShutdown</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party service is shutting down&#39;</span><span class="p">);</span>
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="w">    </span><span class="nx">partyServiceUnavailable</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Party service is unavailable&#39;</span><span class="p">);</span>
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="p">});</span>
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a>
+</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="c1">// Observe gameflow changes</span>
+</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="kd">const</span><span class="w"> </span><span class="nx">gameflowObserver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GameflowObserver</span><span class="p">((</span><span class="nx">newPhase</span><span class="p">,</span><span class="w"> </span><span class="nx">oldPhase</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-33"><a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a><span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">newPhase</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-34"><a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s1">&#39;Lobby&#39;</span><span class="o">:</span>
+</span><span id="__span-11-35"><a id="__codelineno-11-35" name="__codelineno-11-35" href="#__codelineno-11-35"></a><span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;In lobby&#39;</span><span class="p">);</span>
+</span><span id="__span-11-36"><a id="__codelineno-11-36" name="__codelineno-11-36" href="#__codelineno-11-36"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-11-37"><a id="__codelineno-11-37" name="__codelineno-11-37" href="#__codelineno-11-37"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s1">&#39;Matchmaking&#39;</span><span class="o">:</span>
+</span><span id="__span-11-38"><a id="__codelineno-11-38" name="__codelineno-11-38" href="#__codelineno-11-38"></a><span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Searching for match&#39;</span><span class="p">);</span>
+</span><span id="__span-11-39"><a id="__codelineno-11-39" name="__codelineno-11-39" href="#__codelineno-11-39"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-11-40"><a id="__codelineno-11-40" name="__codelineno-11-40" href="#__codelineno-11-40"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s1">&#39;ReadyCheck&#39;</span><span class="o">:</span>
+</span><span id="__span-11-41"><a id="__codelineno-11-41" name="__codelineno-11-41" href="#__codelineno-11-41"></a><span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Ready check&#39;</span><span class="p">);</span>
+</span><span id="__span-11-42"><a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-11-43"><a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s1">&#39;ChampSelect&#39;</span><span class="o">:</span>
+</span><span id="__span-11-44"><a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a><span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Champion select&#39;</span><span class="p">);</span>
+</span><span id="__span-11-45"><a id="__codelineno-11-45" name="__codelineno-11-45" href="#__codelineno-11-45"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-11-46"><a id="__codelineno-11-46" name="__codelineno-11-46" href="#__codelineno-11-46"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s1">&#39;InProgress&#39;</span><span class="o">:</span>
+</span><span id="__span-11-47"><a id="__codelineno-11-47" name="__codelineno-11-47" href="#__codelineno-11-47"></a><span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Game in progress&#39;</span><span class="p">);</span>
+</span><span id="__span-11-48"><a id="__codelineno-11-48" name="__codelineno-11-48" href="#__codelineno-11-48"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-11-49"><a id="__codelineno-11-49" name="__codelineno-11-49" href="#__codelineno-11-49"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s1">&#39;EndOfGame&#39;</span><span class="o">:</span>
+</span><span id="__span-11-50"><a id="__codelineno-11-50" name="__codelineno-11-50" href="#__codelineno-11-50"></a><span class="w">            </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Game ended&#39;</span><span class="p">);</span>
+</span><span id="__span-11-51"><a id="__codelineno-11-51" name="__codelineno-11-51" href="#__codelineno-11-51"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-11-52"><a id="__codelineno-11-52" name="__codelineno-11-52" href="#__codelineno-11-52"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-53"><a id="__codelineno-11-53" name="__codelineno-11-53" href="#__codelineno-11-53"></a><span class="p">});</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

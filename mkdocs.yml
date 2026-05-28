@@ -1,0 +1,138 @@
+site_name: "Riot Games FE - League of Legends Client Documentation"
+site_description: "Deep dive documentation of the League of Legends client frontend codebase"
+site_url: ""
+repo_url: ""
+edit_uri: ""
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - Overview: architecture/index.md
+      - Plugin System: architecture/plugin-system.md
+      - Provider & DI: architecture/provider-pattern.md
+      - DataBinding: architecture/databinding.md
+      - Web Components: architecture/web-components.md
+  - Plugins:
+      - Overview: plugins/index.md
+      # Core Infrastructure
+      - rcp-fe-plugin-runner: plugins/rcp-fe-plugin-runner.md
+      - rcp-fe-common-libs: plugins/rcp-fe-common-libs.md
+      - rcp-fe-ember-libs: plugins/rcp-fe-ember-libs.md
+      - rcp-fe-audio: plugins/rcp-fe-audio.md
+      # UI Libraries
+      - rcp-fe-lol-uikit: plugins/rcp-fe-lol-uikit.md
+      - rcp-fe-lol-shared-components: plugins/rcp-fe-lol-shared-components.md
+      - rcp-fe-lol-typekit: plugins/rcp-fe-lol-typekit.md
+      # Navigation & Localization
+      - rcp-fe-lol-navigation: plugins/rcp-fe-lol-navigation.md
+      - rcp-fe-lol-l10n: plugins/rcp-fe-lol-l10n.md
+      # Backend Data Plugins
+      - rcp-be-lol-game-data: plugins/rcp-be-lol-game-data.md
+      - rcp-be-lol-license-agreement: plugins/rcp-be-lol-license-agreement.md
+      - rcp-be-sanitizer: plugins/rcp-be-sanitizer.md
+      - rcp-fe-lol-static-assets: plugins/rcp-fe-lol-static-assets.md
+      # Player Profile & Social
+      - rcp-fe-lol-profiles: plugins/rcp-fe-lol-profiles.md
+      - rcp-fe-lol-social: plugins/rcp-fe-lol-social.md
+      - rcp-fe-lol-parties: plugins/rcp-fe-lol-parties.md
+      - rcp-fe-lol-premade-voice: plugins/rcp-fe-lol-premade-voice.md
+      # Game Features
+      - rcp-fe-lol-settings: plugins/rcp-fe-lol-settings.md
+      - rcp-fe-lol-champ-select: plugins/rcp-fe-lol-champ-select.md
+      - rcp-fe-lol-champion-details: plugins/rcp-fe-lol-champion-details.md
+      - rcp-fe-lol-champion-statistics: plugins/rcp-fe-lol-champion-statistics.md
+      - rcp-fe-lol-match-history: plugins/rcp-fe-lol-match-history.md
+      - rcp-fe-lol-postgame: plugins/rcp-fe-lol-postgame.md
+      - rcp-fe-lol-collections: plugins/rcp-fe-lol-collections.md
+      - rcp-fe-lol-highlights: plugins/rcp-fe-lol-highlights.md
+      # Game Modes
+      - rcp-fe-lol-clash: plugins/rcp-fe-lol-clash.md
+      - rcp-fe-lol-esports-spectate: plugins/rcp-fe-lol-esports-spectate.md
+      - rcp-fe-lol-objectives: plugins/rcp-fe-lol-objectives.md
+      - rcp-fe-lol-leagues: plugins/rcp-fe-lol-leagues.md
+      # TFT
+      - rcp-fe-lol-tft: plugins/rcp-fe-lol-tft.md
+      - rcp-fe-lol-tft-promethium: plugins/rcp-fe-lol-tft-promethium.md
+      - rcp-fe-lol-tft-troves: plugins/rcp-fe-lol-tft-troves.md
+      - rcp-fe-lol-tft-team-planner: plugins/rcp-fe-lol-tft-team-planner.md
+      # Store & Monetization
+      - rcp-fe-lol-store: plugins/rcp-fe-lol-store.md
+      - rcp-fe-lol-yourshop: plugins/rcp-fe-lol-yourshop.md
+      - rcp-fe-lol-loot: plugins/rcp-fe-lol-loot.md
+      # Cosmetics
+      - rcp-fe-lol-skins-picker: plugins/rcp-fe-lol-skins-picker.md
+      # Events & Events
+      - rcp-fe-lol-event-hub: plugins/rcp-fe-lol-event-hub.md
+      # Security & Compliance
+      - rcp-fe-lol-kickout: plugins/rcp-fe-lol-kickout.md
+      - rcp-fe-lol-paw: plugins/rcp-fe-lol-paw.md
+      - rcp-fe-lol-pft: plugins/rcp-fe-lol-pft.md
+      # Other
+      - rcp-fe-lol-lock-and-load: plugins/rcp-fe-lol-lock-and-load.md
+      - rcp-fe-lol-new-player-experience: plugins/rcp-fe-lol-new-player-experience.md
+  - CSS Patterns: css/patterns.md
